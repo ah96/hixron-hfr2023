@@ -1,0 +1,36 @@
+# The office scenario. Positions are in the coordinates of the world.
+world: office
+goal_name: the coffee machine
+# the robot is spawned here, which is the origin of the map
+start: {x: -9.0, y: 9.0, yaw: 0.0}
+# in front of the coffee machine
+goal: {x: -8.4, y: 2.6, yaw: -1.571}
+# Each event happens once, when the robot comes nearer than "radius" to the point "at". What it does:
+#   move      objects and people go to new places
+#   leave     the same, "after" so many seconds
+#   signal    a person signals that they need an explanation, until the robot explains to them
+#   say       a person says one thing after the other, each "after" so many seconds from the event
+#   reply     what the person says "after" so many seconds when the robot asks whether it has answered their question
+events:
+  # somebody asks at the beginning
+  - at: {x: -8.6, y: 8.6, radius: 0.5}
+    say:
+      - {text: "Why do you take this way?", after: 0.0}
+      - {text: "I see, thank you.", after: 7.0}
+  # a chair blocks the way past the desks: a deviation of the global plan
+  - at: {x: -8.5, y: 7.2, radius: 1.5}
+    move: {chair_2: {x: -8.5, y: 7.2, yaw: -1.559}}
+  # two people block the only other way: the global planner fails
+  - at: {x: -6.5, y: 4.15, radius: 2.0}
+    move:
+      human_4: {x: -6.9, y: 4.15, yaw: 1.571}
+      human_5: {x: -6.25, y: 4.15, yaw: 1.571}
+    leave:
+      after: 14.0
+      human_4: {x: -5.6, y: 6.2, yaw: 1.571}
+      human_5: {x: -5.6, y: 7.0, yaw: 1.571}
+  # a person does not understand what the robot does: they look at it and gesture
+  - at: {x: -6.4, y: 2.9, radius: 0.7}
+    signal: {person: human_6, modality: gesture}
+    move: {human_6: {x: -5.0, y: 2.2, yaw: 2.65}}
+    reply: {text: "Yes, thank you.", after: 5.0}

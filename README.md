@@ -66,7 +66,7 @@ TUTORIAL.md    the framework level by level, the node, the simulation, and how t
 
 ## Related
 
-[explanation-representation-tahri2024](https://github.com/ah96/explanation-representation-tahri2024), [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024) and [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) study single levels of the framework with people. [explainable_navigation](https://github.com/ah96/explainable_navigation) holds my explanation methods for ROS 2.
+[explanation-representation-tahri2024](https://github.com/ah96/explanation-representation-tahri2024), [explanation-planning-icra2024](https://github.com/ah96/explanation-planning-icra2024) and [personality-explanations-icsr2023](https://github.com/ah96/personality-explanations-icsr2023) study single levels of the framework with people. [explainable-navigation](https://github.com/ah96/explainable-navigation) holds my explanation methods for ROS 2.
 
 ## License
 
